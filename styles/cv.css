@@ -1,0 +1,96 @@
+/* Estilos propios de "Esperamos tu CV", con la estética de /contacto.
+   Mobile first: la base es el celular y cada min-width agrega. */
+.cv { width: 100%; max-width: 2560px; min-height: 100vh; margin: 0 auto; background: #fff; position: relative; }
+.cv__container { display: grid; grid-template-columns: minmax(0, 1fr); }
+.cv__left { width: 100%; padding: 40px 30px 50px; }
+.cv__picture { order: -1; position: relative; height: 34vh; height: 34svh; min-height: 220px; overflow: hidden; background: #122640; }
+.cv__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+/* El título sobre la foto va solo en celular y tablet. En escritorio quedaba en vertical y se quitó. */
+.cv__position { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-end; padding: 0 20px 28px; text-align: center; }
+.cv__position .title_header { font-size: clamp(2rem, 10vw, 3rem); line-height: 1.1; }
+
+.cv__required { margin-top: 14px; }
+.cv__group { min-width: 0; border: 0; padding: 20px 0 26px; border-bottom: 1px solid #186e6d; }
+.cv__group--last { border-bottom: 0; }
+.cv__group > legend { float: left; width: 100%; margin-bottom: 18px; }
+.cv__fields { clear: both; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.cv__field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.cv__field > label { display: flex; align-items: center; gap: 10px; font-size: 1rem; line-height: 1.25; }
+.cv__icon { flex: none; width: 1.25em; height: 1.25em; color: #186e6d; }
+.cv__field > input, .cv__field > select, .cv__field > textarea {
+  width: 100%; min-height: 48px; padding: 8px 18px; border-radius: 50px; background: #fff; color: #303030; line-height: 1.15;
+}
+.cv__field > select {
+  -webkit-appearance: none; appearance: none; padding-right: 44px; cursor: pointer; text-overflow: ellipsis;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23186e6d' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 18px center;
+}
+.cv__field > textarea { resize: vertical; min-height: 130px; padding: 14px 18px; border-radius: 24px; line-height: 1.4; }
+
+.cv__file { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 24px; color: #303030; }
+.cv__file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.cv__file-name { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
+.cv__file-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv__file-input:disabled ~ .cv__file-actions .cv__file-pick { cursor: not-allowed; opacity: .6; }
+.cv .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; }
+
+.cv__consent { display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+.cv__consent input { flex: none; width: 24px; height: 24px; accent-color: #186e6d; cursor: pointer; }
+.cv__consent label { display: block; padding: 2px 0; cursor: pointer; }
+.cv__consent a { color: #186e6d; }
+.cv__trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.cv__end { display: grid; gap: 20px; }
+.cv__form-error:empty { display: none; }
+.cv .cv__submit { width: 100%; min-height: 48px; }
+.cv__done { display: grid; gap: 20px; justify-items: start; padding: 10vh 0; }
+.cv__done:focus { outline: none; }
+
+.cv-legal { padding: 120px 30px 50px; font-family: Montserrat, sans-serif; color: #303030; line-height: 1.6; }
+.cv-legal h2 { margin-top: 28px; }
+.cv-legal p { margin-bottom: 12px; overflow-wrap: break-word; }
+.cv-legal a:not(.btn) { color: #186e6d; }
+.cv-legal .btn { margin-top: 24px; }
+
+.cv :focus-visible, .navbar :focus-visible { outline: 2px solid #186e6d; outline-offset: 2px; }
+.navbar--photo .navbar_menu--right a:focus-visible, .navbar--photo .navbar_toggle:focus-visible, .navbar--open :focus-visible { outline-color: #fff; }
+.cv__file-input:focus-visible ~ .cv__file-actions .cv__file-pick { outline: 2px solid #186e6d; outline-offset: 2px; }
+
+@media screen and (min-width: 480px) {
+  .cv__left { padding: 50px 40px; }
+  .cv__file { flex-wrap: nowrap; padding: 6px 6px 6px 18px; border-radius: 30px; }
+  .cv__file-name { flex: 1 1 0; }
+  .cv__file-actions { flex-wrap: nowrap; }
+  .cv .cv__submit { width: auto; min-width: 150px; justify-self: start; }
+}
+@media screen and (min-width: 768px) {
+  .cv__left { width: 70%; margin: 0 auto; padding: 50px 0; }
+  .cv-legal { width: 80%; max-width: 860px; padding: 140px 0 80px; }
+}
+@media screen and (min-width: 960px) {
+  .cv__container { grid-template-columns: 1.5fr 1fr; }
+  .cv__left { width: 80%; padding: 140px 0 80px; }
+  .cv__picture { order: 0; position: sticky; top: 0; height: 100vh; }
+  .cv__image { object-position: 50% 50%; }
+  .cv__position { display: none; }
+}
+@media screen and (min-width: 1100px) {
+  /* Columna angosta como los bloques de /contacto (60 %), sin cortar las opciones largas. */
+  .cv__form { width: max(60%, 480px); max-width: 100%; }
+}
+@media screen and (min-width: 1680px) {
+  .cv__left { padding-top: 150px; }
+}
+@media screen and (min-width: 1920px) {
+  .cv__field > label { font-size: 1.2rem; }
+}
+@media screen and (min-width: 2560px) {
+  .cv__field > label { font-size: 1.4rem; }
+}
+/* Con mouse, botones del mismo alto que los del sitio. */
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .cv .btn { min-height: 0; padding: 5px 15px; }
+  .cv .cv__submit { padding: 8px 18px; }
+  .cv__field > input, .cv__field > select { min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-blue { transition: none; }
+}

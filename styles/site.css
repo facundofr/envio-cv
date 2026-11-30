@@ -1,0 +1,111 @@
+/* Clases y valores tomados del sitio oficial. Mobile first: la base es el celular y cada min-width agrega.
+   Al integrar, este archivo NO se copia: el sitio ya tiene estas clases. */
+*, :before, :after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-family: sans-serif; line-height: 1.15; }
+body { background: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.title_header { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 700; }
+.title_section { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 300; letter-spacing: 1px; margin-bottom: .5em; }
+.subtitle { font-family: Montserrat, sans-serif; font-size: 1.1rem; font-weight: 400; margin-bottom: .5em; }
+.info { font-family: Montserrat, sans-serif; font-size: 1rem; font-weight: 400; }
+.button { font-family: Montserrat, sans-serif; font-size: .8rem; font-weight: 400; }
+.epigrapher { font-family: Montserrat, sans-serif; font-size: .6rem; }
+.italic { font-style: italic; }
+.white { color: #fff; }
+.blue-dark { color: #122640; }
+.dark-medium { color: #303030; }
+.gray-medium { color: #4c4c4c; }
+.aqua-marine { color: #186e6d; }
+
+.btn { cursor: pointer; text-align: center; white-space: pre-line; width: auto; padding: 5px 12px; text-decoration: none; display: inline-block; }
+.btn-blue { color: #122640; background: 0 0; border: 1px solid #122640; border-radius: 50px; transition: background .2s ease-in-out, color .3s ease-in-out; }
+.btn:disabled { cursor: not-allowed; opacity: .6; }
+/* En pantallas táctiles el hover queda pegado después de tocar. */
+@media (hover: hover) {
+  .btn-blue:hover { color: #fff; background: #122640; }
+  .btn.info:hover, .btn.button:hover { font-weight: 500; }
+  .navbar a:hover { text-decoration: underline; text-underline-offset: 6px; }
+}
+
+.incident_error { color: #c40000; }
+.incident_input-error { border: 1px solid red; }
+.incident_input-normal { border: 1px solid #122640; }
+
+.navbar { z-index: 100; display: grid; grid-template-columns: 1fr auto; align-items: center; width: 100%; max-width: 2560px; margin: 0 auto; padding: 10px; position: absolute; top: 0; left: 0; right: 0; }
+.navbar ul { list-style: none; }
+.navbar_menu { display: none; }
+.navbar_menu a { color: #303030; text-decoration: none; white-space: nowrap; }
+.navbar--photo .navbar_menu--right a { color: #fff; }
+.navbar_logo { display: block; width: 80px; height: 80px; margin-left: 24px; background: url(/cv/logo.svg) center / contain no-repeat; }
+.navbar--photo .navbar_logo, .navbar--open .navbar_logo { background-image: url(/cv/logo-blanco.svg); }
+.navbar_toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: #122640; cursor: pointer; }
+.navbar--photo .navbar_toggle, .navbar--open .navbar_toggle { color: #fff; }
+.navbar.navbar--open { background: #122640; }
+.navbar_mobile { display: none; }
+.navbar--open .navbar_mobile { display: block; grid-column: 1 / -1; }
+.navbar_mobile a { display: flex; align-items: center; min-height: 44px; padding: 10px 24px; color: #fff; text-decoration: none; }
+.navbar_mobile a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+
+.footer { width: 100%; max-width: 2560px; min-height: 180px; margin: 0 auto; padding: 20px 30px; display: grid; background: #303030; position: relative; z-index: 1; }
+.footer__content { width: 100%; display: flex; flex-direction: column; justify-content: center; row-gap: 15px; }
+.footer__picture { order: -1; margin: 0 auto; }
+.footer__text { text-align: center; }
+
+@media screen and (min-width: 768px) {
+  .title_section { font-size: 2rem; }
+  .subtitle { font-size: 1.24rem; }
+}
+@media screen and (min-width: 960px) {
+  .title_section { font-size: 2.25rem; }
+  .navbar { grid-template-columns: 1fr 10% 1fr; height: 80px; padding: 10px 0; position: fixed; }
+  .navbar--scrolled { background-color: #fff6; -webkit-backdrop-filter: blur(5px) contrast(.75); backdrop-filter: blur(5px) contrast(.75); }
+  /* Con foto fija a la derecha, el desenfoque va solo sobre el texto: así el menú blanco conserva contraste. */
+  .navbar--photo.navbar--scrolled { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .navbar--photo.navbar--scrolled::before { content: ""; position: absolute; inset: 0 40% 0 0; z-index: -1; background-color: #fff6; -webkit-backdrop-filter: blur(5px) contrast(.75); backdrop-filter: blur(5px) contrast(.75); }
+  .navbar_menu { display: flex; justify-content: center; gap: 18px; }
+  .navbar_menu a { font-size: .85rem; }
+  /* La columna empieza en el 55 % y la foto en el 60 %: sin este margen el texto blanco cae sobre blanco. */
+  .navbar--photo .navbar_menu--right { padding-left: 11.2%; }
+  .navbar_logo { width: 100%; height: 60px; margin: 0; }
+  .navbar--photo .navbar_logo, .navbar--open .navbar_logo { background-image: url(/cv/logo.svg); }
+  .navbar_toggle, .navbar--open .navbar_mobile { display: none; }
+  .navbar.navbar--open { background: none; }
+  .footer { padding: 0; }
+  .footer__content { width: 85%; margin: 0 auto; display: grid; grid-template-columns: 1fr 10% 1fr; align-items: center; row-gap: 0; }
+  .footer__picture { order: 0; }
+  .footer__text { text-align: left; }
+}
+@media screen and (min-width: 1025px) {
+  .title_header { font-size: 4rem; }
+  .title_section { font-size: 2.5rem; }
+}
+@media screen and (min-width: 1251px) {
+  .navbar_menu { gap: 32px; }
+  .navbar_menu a { font-size: 1rem; }
+}
+@media screen and (min-width: 1680px) {
+  .title_header { font-size: 5rem; }
+  .title_section { font-size: 3rem; }
+  .subtitle { font-size: 1.49rem; }
+  .info, .navbar_menu a { font-size: 1.2rem; }
+  .button { font-size: 1rem; }
+  .navbar { height: 100px; }
+  .navbar_logo { height: 80px; }
+}
+@media screen and (min-width: 1920px) {
+  .title_header { font-size: 5.5rem; }
+  .title_section { font-size: 3.5rem; }
+  .subtitle { font-size: 1.74rem; }
+  .info, .navbar_menu a { font-size: 1.5rem; }
+  .button { font-size: 1.2rem; }
+  .navbar { height: 116px; }
+  .navbar_logo { height: 96px; }
+}
+@media screen and (min-width: 2560px) {
+  .title_header { font-size: 8rem; }
+  .title_section { font-size: 4.5rem; }
+  .subtitle { font-size: 2.24rem; }
+  .info, .navbar_menu a { font-size: 1.75rem; }
+  .button { font-size: 1.4rem; }
+}
